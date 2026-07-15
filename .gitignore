@@ -1,0 +1,13 @@
+# Dependency directories
+node_modules/
+
+# Production build outputs
+Frontend/dist/
+
+# Environment files
+.env
+Backend/.env
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "name": "task-manager-root",
+  "version": "1.0.0",
+  "description": "Root package runner for MERN Task Manager",
+  "scripts": {
+    "install-backend": "npm install --prefix Backend",
+    "install-frontend": "npm install --prefix Frontend",
+    "install-all": "npm run install-backend && npm run install-frontend",
+    "build-frontend": "npm run build --prefix Frontend",
+    "build": "npm run install-all && npm run build-frontend",
+    "start": "npm start --prefix Backend",
+    "dev": "npm run dev --prefix Backend"
+  }
+}
