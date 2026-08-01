@@ -1,6 +1,21 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:5000/api/tasks' : '/api/tasks');
 
 export const taskApi = {
+  // Check the backend and database health status
+  checkHealth: async () => {
+    try {
+      const healthUrl = API_BASE_URL.replace(/\/api\/tasks\/?$/, '/health');
+      const response = await fetch(healthUrl);
+      if (!response.ok) {
+        throw new Error('Health check failed');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error checking health:', error);
+      throw error;
+    }
+  },
+
   // Get all tasks with filter parameters
   getTasks: async (filters = {}) => {
     try {

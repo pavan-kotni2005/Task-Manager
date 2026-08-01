@@ -36,13 +36,8 @@ const App = () => {
   // Health check to determine DB status
   const checkDbStatus = async () => {
     try {
-      const response = await fetch('http://localhost:5000/health');
-      if (response.ok) {
-        const data = await response.json();
-        setDbStatus(data.database); // 'mongodb' or 'in-memory (fallback)'
-      } else {
-        setDbStatus('fallback');
-      }
+      const data = await taskApi.checkHealth();
+      setDbStatus(data.database); // 'mongodb' or 'in-memory (fallback)'
     } catch (e) {
       setDbStatus('fallback');
     }
